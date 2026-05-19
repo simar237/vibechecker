@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Check ✨ — Mood Stats</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div class="bg-blob blob3"></div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🌸</span>
+    <span class="brand-name">Vibe Check</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="saved.html" class="nav-link"><i class="fa-solid fa-heart"></i> Saved</a>
+    <a href="stats.html" class="nav-link active"><i class="fa-solid fa-chart-pie"></i> Mood Stats</a>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+  </button>
+</nav>
+
+<header class="hero">
+  <p class="hero-sub">Your emotional journey</p>
+  <h1 class="hero-title">Vibe <em>Stats</em></h1>
+  <p class="hero-desc">A peek into your mood history and patterns.</p>
+</header>
+
+<main class="stats-main">
+
+  <!-- Vibe card -->
+  <div class="vibe-today-card" id="vibeTodayCard">
+    <div class="vibe-today-inner">
+      <p class="vibe-label">Your vibe today is…</p>
+      <div class="vibe-big" id="vibeBig">—</div>
+      <p class="vibe-sub" id="vibeSub">Select a mood on the home page first!</p>
+    </div>
+  </div>
+
+  <!-- Stats grid -->
+  <div class="stats-grid">
+
+    <!-- Total check-ins -->
+    <div class="stat-card">
+      <div class="stat-number" id="totalCheckins">0</div>
+      <div class="stat-label">Total Mood Check-ins</div>
+    </div>
+
+    <!-- Most frequent -->
+    <div class="stat-card">
+      <div class="stat-number" id="topMoodEmoji">—</div>
+      <div class="stat-label">Most Frequent Mood</div>
+      <div class="stat-sub" id="topMoodName"></div>
+    </div>
+
+    <!-- Saved vibes -->
+    <div class="stat-card">
+      <div class="stat-number" id="totalSaved">0</div>
+      <div class="stat-label">Saved Vibes</div>
+    </div>
+
+  </div>
+
+  <!-- Bar chart -->
+  <div class="chart-card">
+    <h3 class="chart-title">Mood Frequency</h3>
+    <div class="bar-chart" id="barChart">
+      <p class="chart-empty" id="chartEmpty">No mood data yet. Head to the home page!</p>
+    </div>
+  </div>
+
+  <!-- Mood history list -->
+  <div class="history-card">
+    <div class="history-header">
+      <h3 class="chart-title">Mood History</h3>
+      <button class="btn-clear-history" onclick="clearMoodHistory()"><i class="fa-solid fa-eraser"></i> Clear</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <p class="chart-empty">No history yet.</p>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>loadStatsPage();</script>
+</body>
+</html>

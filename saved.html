@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Check ✨ — Saved</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div class="bg-blob blob3"></div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🌸</span>
+    <span class="brand-name">Vibe Check</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="saved.html" class="nav-link active"><i class="fa-solid fa-heart"></i> Saved</a>
+    <a href="stats.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Mood Stats</a>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+  </button>
+</nav>
+
+<header class="hero">
+  <p class="hero-sub">Your collection</p>
+  <h1 class="hero-title">Saved <em>Vibes</em></h1>
+  <p class="hero-desc">All the songs & movies you've saved for later.</p>
+</header>
+
+<main class="saved-main">
+  <div class="saved-toolbar">
+    <span class="saved-count" id="savedCount">0 saved vibes</span>
+    <button class="btn-clear-all" onclick="clearAll()"><i class="fa-solid fa-trash"></i> Clear All</button>
+  </div>
+
+  <div class="saved-grid" id="savedGrid">
+    <!-- Cards injected by JS -->
+  </div>
+
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">💭</div>
+    <h3>Nothing saved yet</h3>
+    <p>Head to the Home page, pick a mood, and save your first vibe!</p>
+    <a href="index.html" class="btn-go-home">Go Home →</a>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>loadSavedPage();</script>
+</body>
+</html>

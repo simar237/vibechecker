@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vibe Check ✨ — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div class="bg-blob blob3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🌸</span>
+    <span class="brand-name">Vibe Check</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="saved.html" class="nav-link"><i class="fa-solid fa-heart"></i> Saved</a>
+    <a href="stats.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Mood Stats</a>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+    <i class="fa-solid fa-moon" id="themeIcon"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-sub">What's your vibe today?</p>
+  <h1 class="hero-title">Find Your <em>Perfect</em> Match</h1>
+  <p class="hero-desc">Enter your city, pick a mood & language — we'll do the rest.</p>
+</header>
+
+<!-- TOP ROW: Weather + Mood + Language -->
+<main class="main-grid">
+
+  <!-- WEATHER CARD -->
+  <div class="card card-weather" id="weatherCard">
+    <div class="card-header">
+      <span class="card-icon" id="weatherCardIcon">🌤️</span>
+      <h2 class="card-title">Weather</h2>
+    </div>
+    <div class="weather-input-row">
+      <input type="text" id="cityInput" class="city-input" placeholder="Enter your city…" />
+      <button class="btn-fetch-weather" onclick="fetchWeather()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+    <div class="weather-result" id="weatherResult">
+      <div class="weather-placeholder">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <p>Enter a city to see live weather</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOOD CARD -->
+  <div class="card card-mood" id="moodCard">
+    <div class="card-header">
+      <span class="card-icon">😊</span>
+      <h2 class="card-title">Your Mood</h2>
+    </div>
+    <div class="mood-grid" id="moodGrid">
+      <button class="mood-btn" data-mood="happy"     onclick="selectMood(this)">😄 Happy</button>
+      <button class="mood-btn" data-mood="sad"       onclick="selectMood(this)">😢 Sad</button>
+      <button class="mood-btn" data-mood="chill"     onclick="selectMood(this)">😌 Chill</button>
+      <button class="mood-btn" data-mood="energetic" onclick="selectMood(this)">⚡ Energetic</button>
+      <button class="mood-btn" data-mood="romantic"  onclick="selectMood(this)">💕 Romantic</button>
+      <button class="mood-btn" data-mood="anxious"   onclick="selectMood(this)">😰 Anxious</button>
+      <button class="mood-btn" data-mood="focused"   onclick="selectMood(this)">🎯 Focused</button>
+      <button class="mood-btn" data-mood="nostalgic" onclick="selectMood(this)">🌙 Nostalgic</button>
+    </div>
+    <p class="mood-status" id="moodStatus">No mood selected yet</p>
+  </div>
+
+  <!-- LANGUAGE CARD -->
+  <div class="card card-language" id="languageCard">
+    <div class="card-header">
+      <span class="card-icon">🌍</span>
+      <h2 class="card-title">Language</h2>
+    </div>
+    <div class="lang-grid" id="langGrid">
+      <button class="lang-btn active" data-lang="en" data-lastfm="" data-tmdb="en" onclick="selectLanguage(this)">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="hi" data-lastfm="hindi" data-tmdb="hi" onclick="selectLanguage(this)">🇮🇳 Hindi</button>
+      <button class="lang-btn" data-lang="ko" data-lastfm="k-pop" data-tmdb="ko" onclick="selectLanguage(this)">🇰🇷 Korean</button>
+      <button class="lang-btn" data-lang="es" data-lastfm="spanish" data-tmdb="es" onclick="selectLanguage(this)">🇪🇸 Spanish</button>
+      <button class="lang-btn" data-lang="fr" data-lastfm="french" data-tmdb="fr" onclick="selectLanguage(this)">🇫🇷 French</button>
+      <button class="lang-btn" data-lang="ja" data-lastfm="j-pop" data-tmdb="ja" onclick="selectLanguage(this)">🇯🇵 Japanese</button>
+      <button class="lang-btn" data-lang="ar" data-lastfm="arabic" data-tmdb="ar" onclick="selectLanguage(this)">🇸🇦 Arabic</button>
+      <button class="lang-btn" data-lang="pt" data-lastfm="portuguese" data-tmdb="pt" onclick="selectLanguage(this)">🇧🇷 Portuguese</button>
+      <button class="lang-btn" data-lang="tr" data-lastfm="turkish" data-tmdb="tr" onclick="selectLanguage(this)">🇹🇷 Turkish</button>
+      <button class="lang-btn" data-lang="it" data-lastfm="italian" data-tmdb="it" onclick="selectLanguage(this)">🇮🇹 Italian</button>
+    </div>
+    <p class="mood-status" id="langStatus">English selected</p>
+  </div>
+
+  <!-- SONG CARD -->
+  <div class="card card-song" id="songCard">
+    <div class="card-header">
+      <span class="card-icon">🎵</span>
+      <h2 class="card-title">Song For You</h2>
+    </div>
+    <div class="suggestion-content" id="songContent">
+      <div class="suggestion-placeholder">
+        <i class="fa-solid fa-music"></i>
+        <p>Select a mood to get your song</p>
+      </div>
+    </div>
+    <div class="card-actions" id="songActions" style="display:none">
+      <button class="btn-save" onclick="saveSuggestion()"><i class="fa-solid fa-heart"></i> Save</button>
+      <button class="btn-refresh" onclick="getSong()"><i class="fa-solid fa-rotate"></i> New Song</button>
+    </div>
+  </div>
+
+  <!-- MOVIE CARD -->
+  <div class="card card-movie" id="movieCard">
+    <div class="card-header">
+      <span class="card-icon">🎬</span>
+      <h2 class="card-title">Movie For You</h2>
+    </div>
+    <div class="suggestion-content" id="movieContent">
+      <div class="suggestion-placeholder">
+        <i class="fa-solid fa-film"></i>
+        <p>Select a mood to get your movie</p>
+      </div>
+    </div>
+    <div class="card-actions" id="movieActions" style="display:none">
+      <button class="btn-refresh" onclick="getMovie()"><i class="fa-solid fa-rotate"></i> New Movie</button>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
